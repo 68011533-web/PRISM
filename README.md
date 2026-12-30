@@ -1,7 +1,12 @@
 # PRISM - pick, sort and place cell
 
-> **2026-11-13 19:40: the code here is pt5 again** (`versions/pt5`) + the 200-cube learning. The fault system and everything after pt5 is saved in `versions/pt6` (see `docs/COMPETITION_CHECKLIST.md`). (SO-101 arm, belt, feeder, Raspberry Pi 4)
+A robotic cell that feeds cubes onto a belt, picks them with an SO-101 arm and sorts them by colour. Team project, 2nd place at Delta Cup 2026.
 
+- **Hardware:** SO-101 arm, belt, feeder, camera, Raspberry Pi 4, Arduino Mega 2560
+- **Software:** Python control, an optimizer that plans each feed, computer vision and a web dashboard
+- **Test result:** 93 cubes picked in 102 cycles with no wrong-bin sorts (2026-11-13)
+
+## How it works
 Cubes are pushed onto a belt by a feeder, ridden to an IR sensor, picked by the arm, and sorted by colour (orange -> left bin,
 everything else -> right bin). A camera watches the belt; an optimizer plans every feed so cubes never pile up and the machine
 rests when it is hot or the feeder is empty.
@@ -44,3 +49,6 @@ Before a run: belt empty, cubes in the feeder, arm area clear, hand near the E-s
 ## Not proven on the real cell yet (simulator only)
 Feeder preset fd2 against fd1 (needs repeats), the heat guard and feeder rest, the emergency grip with the wrist camera,
 sleep with the power relay (run `orchestrator/cal/relay_test.py` once first; the relay is disabled until then).
+
+## Version note
+> **2026-11-13 19:40: the code here is pt5 again** (`versions/pt5`) + the 200-cube learning. The fault system and everything after pt5 is saved in `versions/pt6` (see `docs/COMPETITION_CHECKLIST.md`). (SO-101 arm, belt, feeder, Raspberry Pi 4)
